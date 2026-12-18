@@ -4,7 +4,15 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', '*.log', '.DS_Store'],
+    // Same scope as the old .eslintignore and ESLint 8 defaults: these names
+    // match at any depth, and dotfiles and dot directories stay unlinted.
+    ignores: [
+      '**/node_modules/',
+      '**/dist/',
+      '**/*.log',
+      '**/.DS_Store',
+      '**/.*',
+    ],
   },
   js.configs.recommended,
   prettier,
